@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import FeaturedStories from './components/featured-stories';
 
 export default function Home() {
@@ -12,7 +13,7 @@ export default function Home() {
           <a href="#discover">Discover</a>
           <a href="#how-it-works">How it works</a>
         </nav>
-        <a className="header-cta" href="#start-creating">Create a story <span aria-hidden="true">↗</span></a>
+        <Link className="header-cta" href="/create">Create a story <span aria-hidden="true">↗</span></Link>
       </header>
 
       <main>
@@ -25,9 +26,9 @@ export default function Home() {
               stories worth sharing.
             </p>
             <div className="hero-actions">
-              <a className="primary-button" href="#start-creating">
+              <Link className="primary-button" href="/create">
                 Create your story <span aria-hidden="true">↗</span>
-              </a>
+              </Link>
               <a className="text-button" href="#discover">
                 Explore stories <span aria-hidden="true">↓</span>
               </a>
@@ -92,9 +93,9 @@ export default function Home() {
           <div className="cta-decoration cta-decoration-two" aria-hidden="true" />
           <p className="eyebrow"><span className="eyebrow-dot" />Start with a moment</p>
           <h2 id="final-cta-title">Your story deserves<br />a <span>place.</span></h2>
-          <a className="primary-button cta-button" href="#discover">
+          <Link className="primary-button cta-button" href="/create">
             Start creating <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </section>
       </main>
 

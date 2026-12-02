@@ -2,13 +2,27 @@
 
 :root {
   color-scheme: light;
-  --ivory: #f7f4ed;
-  --paper: #fcfaf6;
-  --charcoal: #302f2b;
-  --muted: #77736b;
-  --terracotta: #a85f48;
-  --terracotta-dark: #884a39;
-  --line: #e5dfd4;
+  --ivory: #f4efe6;
+  --paper: #fffcf7;
+  --charcoal: #292622;
+  --muted: #655c53;
+  --terracotta: #a6533d;
+  --terracotta-dark: #8b402c;
+  --border: #b8ad9d;
+  --border-soft: #d9cfc1;
+  --border-strong: #918577;
+  --line: var(--border);
+  --surface-soft: #eee7dc;
+  --success-bg: #f3f7ef;
+  --success-text: #40563a;
+  --success-border: #648267;
+  --warning-bg: #f4e9df;
+  --warning-text: #6f4a3c;
+  --warning-border: #8b6045;
+  --error-bg: #fbf0ec;
+  --error-text: #7c342b;
+  --error-border: #a6533d;
+  --disabled-bg: #655c53;
   --serif: 'Playfair Display', Georgia, serif;
   --sans: 'DM Sans', Arial, sans-serif;
   color: var(--charcoal);
@@ -44,7 +58,7 @@ button {
 }
 
 ::selection {
-  color: white;
+  color: var(--paper);
   background: var(--terracotta);
 }
 

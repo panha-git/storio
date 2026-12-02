@@ -1,7 +1,17 @@
 import Link from 'next/link';
 import FeaturedStories from './components/featured-stories';
+import LogoutButton from './components/logout-button';
+import { createClient } from '../lib/supabase/server';
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  const isAuthenticated = Boolean(user && !error);
+
+  if (error && error.name !== 'AuthSessionMissingError') {
+    console.error('Could not verify the session for homepage navigation.');
+  }
+
   return (
     <div className="page-shell">
       <header className="site-header">
@@ -13,7 +23,20 @@ export default function Home() {
           <a href="#discover">Discover</a>
           <a href="#how-it-works">How it works</a>
         </nav>
-        <Link className="header-cta" href="/create">Create a story <span aria-hidden="true">↗</span></Link>
+        <div className="header-actions">
+          {isAuthenticated ? (
+            <>
+              <span className="header-signed-in">Signed in</span>
+              <LogoutButton />
+            </>
+          ) : (
+            <>
+              <Link className="header-auth-link" href="/login">Log in</Link>
+              <Link className="header-auth-link header-signup" href="/signup">Sign up</Link>
+            </>
+          )}
+          <Link className="header-cta" href="/create">Create a story <span aria-hidden="true">↗</span></Link>
+        </div>
       </header>
 
       <main>

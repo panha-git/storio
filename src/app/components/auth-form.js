@@ -7,6 +7,7 @@ import { createClient } from '../../lib/supabase/client';
 import styles from './auth.module.css';
 
 const passwordMinimum = 12;
+const productionOrigin = 'https://storio-five.vercel.app';
 
 function authErrorMessage(error, mode) {
   const code = error?.code || '';
@@ -59,7 +60,10 @@ function authErrorMessage(error, mode) {
 }
 
 function callbackUrl(nextPath) {
-  const callback = new URL('/auth/callback', window.location.origin);
+  const origin = process.env.NODE_ENV === 'production'
+    ? productionOrigin
+    : window.location.origin;
+  const callback = new URL('/auth/callback', origin);
   callback.searchParams.set('next', nextPath);
   return callback.toString();
 }

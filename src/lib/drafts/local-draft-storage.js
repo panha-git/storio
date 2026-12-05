@@ -45,7 +45,7 @@ function normalizeTextList(value, maxItems, maxLength) {
   return value.map((item) => item.trim()).filter(Boolean);
 }
 
-export function normalizeDraft(value) {
+function normalizeDraft(value) {
   if (
     value === null ||
     typeof value !== 'object' ||
@@ -350,7 +350,7 @@ async function loadDraftRecord(draft, message) {
   };
 }
 
-export async function loadLocalDraft() {
+async function loadLocalDraft() {
   const primary = readPrimaryDraft();
   return loadDraftRecord(primary.draft, primary.message);
 }
@@ -655,10 +655,6 @@ export async function deleteLocalDraft(draftId) {
 
   const warning = await removeUnreferencedPhotoIds([...photoIds], draftId);
   return { warning };
-}
-
-export async function discardLocalDraft() {
-  return deleteLocalDraft(PRIMARY_DRAFT_ID);
 }
 
 export const MAX_LOCAL_PHOTOS = MAX_PHOTOS;

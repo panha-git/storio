@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "project-graveyard": {
+      "commit": "b3b6915e897d44f2721144ba325d317938eb8cc0",
+      "computedHash": "0fa97e00d247db93cdad9c3887df6c2074c33d81322769acbd88bee82fd2b02b",
+      "ref": "main",
+      "skillPath": "agent_skills/project-graveyard/SKILL.md",
+      "source": "Shubhamsaboo/awesome-llm-apps",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
